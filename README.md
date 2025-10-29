@@ -5,3 +5,6 @@ This repository gathers several cryptanalysis problems and their corresponding s
 
 ## Organization
 Each problem has a dedicated folder, in which you will find a README describing the challenge and its solving approach. The folder will also contain the python code that allows us to extract the solutions.
+
+## Formats
+Since the CTF game uses OpenSSL, we use and manipulate specific formats for key pairs and signatures which are implemented in OpenSSL. For public and private keys, we use the **PEM (Privacy-Enhanced Mail)** format. For RSA signatures, we use the padding format **RSA PKCS #1 v1.5**, designed to prevent trivial malleability attacks. An open-source implementation of RSA PKCS #1 v1.5 was provided and is located in the file [pkcs1.py](./pkcs1.py).
