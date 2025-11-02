@@ -45,7 +45,10 @@ if rsa_pkcs_verify(N, e, message_bytes, i2osp(x, 256)) :
 else :
     print("Failed Verification :(")
 
-print("x**e == x**e%N : ", x**e == x**e%N)
+print("x < N ? ", x<N)
+print("x**3 < N ? ", x**3<N)
+print("pad_junk < N ? ", pad_junk<N)
+print("x**e == x**e%N ? ", x**e == x**e%N)
 print("bit length of x : ", x.bit_length())
 
 # Set the right length (256 bytes)
