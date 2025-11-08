@@ -3,9 +3,9 @@
 ## I &thinsp; Context
 We are trying to find a collision on the first 56 bits of the SHA-256 hash of two different inputs with an identical prefix.  
 In other words, for a fixed $\text{prefix}$ we're searching for $x_1$ and $x_2$ such that :  
-$$
-\texttt{Sha256}(\text{prefix || } x_1)\texttt{[:7]} = \texttt{Sha256}(\text{prefix || } x_2)\texttt{[:7]}
-$$
+
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; $\texttt{Sha256}(\text{prefix || } x_1)\texttt{[:7]} = \texttt{Sha256}(\text{prefix || } x_2)\texttt{[:7]}$
+
 with &thinsp; $\texttt{Sha256}: \texttt{bytes}\rightarrow \texttt{bytes}$, &thinsp; so we take the $7 \times8 = 56$ first bits of its outputs.
 
 
@@ -31,4 +31,5 @@ I managed to find a collision using an implementation of this method in $2^{25} 
 ### II.3 &thinsp; Brent's cycle detection
 To overcome this memory bottleneck, we use an algorithm called [Brent's cycle detection](https://www.geeksforgeeks.org/dsa/brents-cycle-detection-algorithm/). This algorithm does not require any memory and finishes as fast as the naïve method.  
 In this implementation, we choose for the function &thinsp; $\texttt{f(x)} = \texttt{Sha256}\text{(prefix || x)}\texttt{[:7]}$, &thinsp; and initial value $x_0 = \texttt{prefix}$.  
+
 Here we managed to find a collision in under 11 minutes, with $2^{28}<$ 414 241 682 $2^{29}$ iterations.
