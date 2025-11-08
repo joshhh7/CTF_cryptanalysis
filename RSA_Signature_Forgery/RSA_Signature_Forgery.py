@@ -1,12 +1,13 @@
+from math import ceil
+import subprocess
+
+# Import pkcs1.py from a ddifferent folder
 import sys
 import os
 parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if parent_dir not in sys.path:
     sys.path.insert(0, parent_dir)
 from pkcs1 import emsa_pkcs1_encode, os2ip, i2osp, rsa_pkcs_verify
-
-from math import ceil
-import subprocess
 
 
 m = "PPTI SERVER ACCESS ON 2025-10-24 09:20 UTC"

@@ -8,3 +8,8 @@ Each problem has a dedicated folder, in which you will find a README describing 
 
 ## Formats
 Since the CTF game uses OpenSSL, we use and manipulate specific formats for key pairs and signatures which are implemented in OpenSSL. For public and private keys, we use the **PEM (Privacy-Enhanced Mail)** format. For RSA signatures, we use the padding format **RSA PKCS #1 v1.5**, designed to prevent trivial malleability attacks. An open-source implementation of RSA PKCS #1 v1.5 was provided and is located in the file [pkcs1.py](./pkcs1.py).
+
+## Cryptanalysis problems
+- [PlayStation3 attack on SDSA 🎮](https://github.com/joshhh7/CTF_cryptanalysis/tree/main/PlayStation3_Attack_SDSA)
+- [SHA-256 Prefix Collision  💥]()
+- [RSA signature forgery ✒️](https://github.com/joshhh7/CTF_cryptanalysis/tree/main/RSA_Signature_Forgery)
