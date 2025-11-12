@@ -11,5 +11,5 @@ Since the CTF game uses OpenSSL, we use and manipulate specific formats for key 
 
 ## Cryptanalysis problems
 - [PlayStation3 attack on SDSA 🎮](https://github.com/joshhh7/CTF_cryptanalysis/tree/main/PlayStation3_Attack_SDSA)
-- [SHA-256 Prefix Collision  💥]()
+- [SHA-256 Prefix Collision  💥](https://github.com/joshhh7/CTF_cryptanalysis/tree/main/SHA256_Collision)
 - [RSA signature forgery ✒️](https://github.com/joshhh7/CTF_cryptanalysis/tree/main/RSA_Signature_Forgery)

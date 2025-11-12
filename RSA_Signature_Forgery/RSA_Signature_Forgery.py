@@ -15,27 +15,41 @@ message_bytes = m.encode('utf-8')
 
 
 
+# Construct the block with the structure we want
 prefixe_bytes = emsa_pkcs1_encode(message_bytes, 62)
-
+# Add maximum junk
 octet_ff = b'\xff'
 junk = octet_ff * 194
 pad_junk_bytes = prefixe_bytes + junk
 
-
 pad_junk = os2ip(pad_junk_bytes)
-
 print("pad_junk  = ", hex(pad_junk))
-#x = integer_cbrt(pad_junk)
-sage_result = subprocess.run(["sage", "RSA_Signature_Forgery.sage", str(pad_junk)], capture_output=True, text=True, check=True)
 
-# The output is in result.stdout
 
-x_string = sage_result.stdout.strip()
-print("\nSageMath cubic root result : ", x_string)
+
+# Compute cubic root using Newton's iteration
+def newton_cubic_root_int(value) :
+    # For our first estimation, we divide the bit length by 3
+    L = value.bit_length()
+    estimate = 1 << ceil(L/3)
+    while(True) :
+        new_estimate = estimate - (estimate**3 - value)//(3 * estimate**2)
+        
+        # Check convergence
+        if new_estimate == estimate :
+            # estimate might be slighty over the wanted value due to euclidian division
+            while estimate**3 > value:
+                estimate -= 1
+            return estimate
+        
+        estimate = new_estimate
+
+x = newton_cubic_root_int(pad_junk)
+print("\nNewton iteration cubic root :\n", hex(x))
+
 
 
 # Verification of signature
-x = int(x_string, 16)
 # Here we retrieved N and e from given public key, using OpenSSL command : 
 #           openssl rsa -pubin -inform PEM -text -noout < pubkey.pem
 N = 0x00ed6b8f06d5b030d247e97994dd1d04f3016981dbde88e5b8f799a30817ce8f7097c6e8a0ba5f7579eba746e77d1bd3627d01cab793d1185710a9c4d8822310471bb60126f95bfc0dac38ee26c4fb6742d39ac49f0e828e4cdaf42f491b10cc8edd8474af88e6ed31a5f7de20b784260a8a70af6e0206606491a32b2ba3d6cc5065c31835a90bb9f33779622c8400b4a46c4a247d6aebf02235861353cb9ced948027706633944362bf6f823730dc7d9f6e5c2b52a88359fcfd182dbd1d753009030a6488aa160d021c715e35065d542c0f6f62ef5fd1fd02d4f80ecef6af2abf695cbfdfae2fe769034ef2849c9a92d010970a3739c0f37efb71afdf16abda4d
@@ -51,6 +65,7 @@ print("x**3 < N ? ", x**3<N)
 print("pad_junk < N ? ", pad_junk<N)
 print("x**e == x**e%N ? ", x**e == x**e%N)
 print("bit length of x : ", x.bit_length())
+
 
 # Set the right length (256 bytes)
 hexa_length = len(hex(x))-2

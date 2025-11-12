@@ -34,5 +34,9 @@ Since we only take the integer part of the cubic root, when we raise again to th
 ```
 With the lengths we choose and manipulate here, by choosing `<junk>` to be its maximum value possible ($\text{0xFFFFFF...FFF}$), the result will always fall in the right interval.
 
-## Use of SageMath
-Computing cubic roots of such big numbers is not possible with native python functions. It requires a specific algorithm known as the Newton–Raphson method. [SageMath](https://www.sagemath.org/)'s native functions use better suited algorithms for such sizes of numbers.
+## Newton's iteration for cubic roots
+Computing the cubic root of such large integers is not possible via native python functions. We must use an appropriate algorithm called [Newton's method](https://en.wikipedia.org/wiki/Newton%27s_method). This method allows us to iteratively compute the root of a function $f(x)$ from an initial guess $x_0$. Here the function we have is $f(x) = x^3 - m^3$. For our initial guess, we can divide the bit length of $X^3$ by 3, and fix $x_0$ as 2 to the power of that result. This initial guess is greater than the true root, and we iterate until convergence the following formula : 
+$$
+x_{i+1} = x_i - \frac{f(x_i)}{f'(x_i)}
+$$
+Newton's iteration works on real values. But since we are working on integers, we'll use euclidean divisions.
