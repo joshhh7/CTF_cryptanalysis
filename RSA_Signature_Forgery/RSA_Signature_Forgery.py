@@ -1,6 +1,6 @@
 from math import ceil
 import subprocess
-# Import pkcs1.py from a ddifferent folder
+# Import pkcs1.py from a different folder
 import sys
 import os
 parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
