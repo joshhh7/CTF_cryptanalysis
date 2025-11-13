@@ -1,4 +1,4 @@
-# Primality test and prime number generator 🪄
+# Primality Test and Prime Number Generator 🪄
 
 ## Goal
 We want to implement a function that verifies if a number $n$ is prime or composite. We use a probabilistic approach using the [Miller-Rabin primality test](https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test).
@@ -29,3 +29,4 @@ Using Miller-Rabin's primality test, we can build a probabilistic algorithm of L
 1. Choose $n$ uniformely at random in a wanted interval
 
 2. If *Miller_Rabin(n) == True* return $n$, else go back to 1.
+
