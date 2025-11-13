@@ -25,6 +25,8 @@ Since the CTF game uses OpenSSL, we use and manipulate specific formats for key 
   - [RSA signature forgery ✒️](https://github.com/joshhh7/CTF_cryptanalysis/tree/main/RSA_Signature_Forgery)
 - <b> Discrete logarithm related problems</b>
   - [PlayStation3 attack on SDSA 🎮](https://github.com/joshhh7/CTF_cryptanalysis/tree/main/PlayStation3_Attack_SDSA)
+  - [Find Generator of Specified Order 🔄](https://github.com/joshhh7/CTF_cryptanalysis/tree/main/Specified_Order_Generator)
+  - [Primality Test and Prime Number Generator 🪄](https://github.com/joshhh7/CTF_cryptanalysis/blob/main/Prime_Test_Generator/README.md)
 - <b> Symmetric cryptography related probems</b>
   - [Secure Vault attack 🔒](https://github.com/joshhh7/CTF_cryptanalysis/tree/main/Secure_Vault_Attack)
 - <b> Hash functions related problems </b>
