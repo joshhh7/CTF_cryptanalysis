@@ -32,4 +32,5 @@ I managed to find a collision using an implementation of this method in $2^{25} 
 To overcome this memory bottleneck, we use an algorithm called [Brent's cycle detection](https://www.geeksforgeeks.org/dsa/brents-cycle-detection-algorithm/). This algorithm does not require any memory and finishes as fast as the naïve method.  
 In this implementation, we choose for the function &thinsp; $\texttt{f(x)} = \texttt{Sha256}\text{(prefix || x)}\texttt{[:7]}$, &thinsp; and initial value $x_0 = \texttt{prefix}$.  
 
-Here we managed to find a collision in under 11 minutes, with $2^{28}<$ 414 241 682 $2^{29}$ iterations.
+Here we managed to find a collision in under 11 minutes, with $2^{28}<$ 414 241 682 $< 2^{29}$ iterations.
+
