@@ -1,6 +1,5 @@
 from math import ceil
 import subprocess
-
 # Import pkcs1.py from a ddifferent folder
 import sys
 import os
@@ -10,9 +9,10 @@ if parent_dir not in sys.path:
 from pkcs1 import emsa_pkcs1_encode, os2ip, i2osp, rsa_pkcs_verify
 
 
+
+
 m = "PPTI SERVER ACCESS ON 2025-10-24 09:20 UTC"
 message_bytes = m.encode('utf-8')
-
 
 
 # Construct the block with the structure we want

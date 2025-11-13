@@ -1,7 +1,6 @@
 from Crypto.PublicKey import RSA
 from math import gcd, ceil
 import subprocess
-
 # Import pkcs1.py from a ddifferent folder
 import sys
 import os
@@ -9,6 +8,7 @@ parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if parent_dir not in sys.path:
     sys.path.insert(0, parent_dir)
 from pkcs1 import i2osp, eme_pkcs1_decode, key_length
+
 
 
 # First we extract the public components from the public keys
@@ -24,8 +24,8 @@ n3, e3 = extract_RSA_param("pubKey3.pem")
 
 
 # We check CRT conditions
-assert e1 == e2 == e3 == 3
-assert gcd(n1,n2) == gcd(n1, n3) == gcd(n2, n3) == 1
+assert e1 == e2 == e3 == 3, "Exponents are not equal to 3"
+assert gcd(n1,n2) == gcd(n1, n3) == gcd(n2, n3) == 1, "Moduli are not coprime"
 print("CRT conditions verified")
 
 
@@ -42,7 +42,7 @@ for n,c in (n1,c1), (n2,c2), (n3,c3) :
     m3 += c * y * pow(y, -1, n)
 
 m3 = m3 % N
-assert m3 < N
+assert m3 < N, "cubic root is not computable : m**3 >= N"
 
 
 
@@ -67,7 +67,7 @@ def newton_cubic_root_int(value) :
 
 m = newton_cubic_root_int(m3)
 print("\nNewton iteration cubic root :", hex(m))
-assert m**3 < N
+assert m**3 < N, "m**3 obtained is superior to N"
 k = key_length(n1)
 m_bytes = i2osp(m, k)
 # The plaintext was encoded in RSA PKCS #1 v1.5

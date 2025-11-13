@@ -1,7 +1,6 @@
 from hashlib import sha256
 from random import randint
 import time
-
 # Import pkcs1.py from a different folder
 import sys
 import os
@@ -9,6 +8,7 @@ parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if parent_dir not in sys.path:
     sys.path.insert(0, parent_dir)
 from pkcs1 import os2ip, i2osp
+
 
 
 start = time.time()

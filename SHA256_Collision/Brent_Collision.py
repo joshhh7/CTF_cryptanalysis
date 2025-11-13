@@ -1,6 +1,5 @@
 from hashlib import sha256
 import time
-
 # Import pkcs1.py from a different folder
 import sys
 import os
