@@ -30,4 +30,6 @@ g^q &\equiv x^{(p-1)} \mod p\\
 &\equiv 1 \mod p
 \end{align*}
 $$
+
 from [Fermat's little theorem](https://en.wikipedia.org/wiki/.Fermat%27s_little_theorem). So $g$ is of order $q$ modulo $p$.
+
