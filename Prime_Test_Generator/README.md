@@ -22,9 +22,10 @@ We can iteratively use Euler's criterion's contraposition to prove that an integ
 However from the [Rabin-Monier theorem](https://www.ams.org/journals/mcom/1997-66-218/S0025-5718-97-00836-3/S0025-5718-97-00836-3.pdf) we know that :  
 If $n$ is a composite odd integer, the probaility of an element $a$ chosen uniformely at random in $\{1, ..., n-1\}$ such that $n$ is a strong pseudoprime in base $a$ is bounded by $\frac{1}{4}$.  
 
-We can then build a probabilistic Monte-Carlo type algorithm to test primality of $n$, by testing repeatedly if it is composite for a base $a$ chosen uniformely at random in $(\Z/n\Z)^*$. If we repeat the composite test $T$ times, the probability of error is $\frac{1}{4^T}$. Picking $T=40$ in our implementation is largely sufficient here.
+We can then build a probabilistic Monte-Carlo type algorithm to test primality of $n$, by testing repeatedly if it is composite for a base $a$ chosen uniformely at random in $(\mathbb{Z}/n\mathbb{Z})^*$. If we repeat the composite test $T$ times, the probability of error is $\frac{1}{4^T}$. Picking $T=40$ in our implementation is largely sufficient here.
 
 ### Prime number generator
 Using Miller-Rabin's primality test, we can build a probabilistic algorithm of Las Vegas type (or a mixed "Atlantic City" type, since Miller-Rabin has an error probability) that generates a prime number :  
 1. Choose $n$ uniformely at random in a wanted interval
-2. If *Miller-Rabin(n) == True* return $n$, else go back to 1.
+
+2. If *Miller_Rabin(n) == True* return $n$, else go back to 1.
