@@ -10,7 +10,7 @@ There is a special case where the attack can be done differently than the genera
 2. We have :
 
 $$
-c_1 = m^{e_1} \pmod N  \text{ and }  c_2 = m^{e_2} \mod N
+c_1 = m^{e_1} \mod N  \text{ and }  c_2 = m^{e_2} \mod N
 $$
 
 We can then compute
@@ -36,3 +36,4 @@ c_1^{t_1}c_2^{-t_2} &\equiv m^{e_1t_1}m^{-e_2t_2} \mod N\\
 &\equiv m \mod N
 \end{align*}
 $$
+
